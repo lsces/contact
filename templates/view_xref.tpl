@@ -58,8 +58,7 @@
 					{if $xrefInfo.ignore_start_date eq "y"}
 						No start date set
 					{else}
-						{html_select_date prefix="start_" time=$xrefInfo.start_date start_year="-5" end_year="+10"} {tr}at{/tr}&nbsp;
-						<span dir="ltr">{html_select_time prefix="start_" time=$xrefInfo.start_date display_seconds=false}&nbsp;{$siteTimeZone}</span>
+						{$xrefInfo.start_date|bit_long_datetime}
 					{/if}
 					{formhelp note="This xref record becomes valid on this date."}
 				{/forminput}
@@ -71,10 +70,9 @@
 					{if $xrefInfo.ignore_end_date eq "y"}
 						No end date set
 					{else}
-						{html_select_date prefix="end_" time=$xrefInfo.end_date start_year="-5" end_year="+10"} {tr}at{/tr}&nbsp;
-						<span dir="ltr">{html_select_time prefix="end_" time=$xrefInfo.end_date display_seconds=false}&nbsp;{$siteTimeZone}</span>
-						{formhelp note="This xref record finishes on this date."}
+						{$xrefInfo.end_date|bit_long_datetime}
 					{/if}
+					{formhelp note="This xref record finishes on this date."}
 				{/forminput}
 			</div>
 		{/legend}
