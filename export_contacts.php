@@ -3,7 +3,7 @@
  * Export all contacts to CSV.
  * One row per contact; up to 3 phones, 2 emails.
  * Address: xkey_ext = full address text, xkey = postcode - raw hand-entered values only, no
- * address_postcode lookup (dropped package-wide 2026-08-31, see CLAUDE.md's dated entry).
+ * address_postcode lookup (dropped package-wide 2026-08-31).
  *
  * TODO: crude — hand-rolled per-item liberty_xref subqueries rather than the loaded
  * xref array (mXrefInfo), hardcoded to fixed slot counts (3 phones, 2 emails). Part
@@ -28,7 +28,7 @@ ob_clean();
 
 // --- Query 1: basic contact info ---
 // lc.title is the plain surname-led sort/display form for a contactperson row
-// (e.g. "Caine, Mr Lester") - the individual prefix/forename/surname/suffix
+// (e.g. "Smith, Mr John") - the individual prefix/forename/surname/suffix
 // parts come from the NAME xref item instead, picked up in query 2 below.
 $sql = "SELECT lc.`content_id`, lc.`title`, lc.`content_type_guid`,
 		xsc.`xkey`       AS scref

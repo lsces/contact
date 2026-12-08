@@ -2,8 +2,7 @@
 
 How the package actually works today, for someone changing it. For using it, see `MANUAL.md`.
 
-How the package works today. For the history of *why* — decisions, bugs found, wrong
-turns — see `CLAUDE.md`'s dated session log instead; this file only tracks current behaviour.
+How the package works today. This file only tracks current behaviour.
 
 See also: `liberty/MANUAL.md` for the xref machinery underpinning this package.
 

@@ -161,7 +161,7 @@ class Contact extends LibertyContent {
 				if ( $imgXref = $this->mXrefInfo->findRowByItem( 'IMG' ) ) {
 					$this->mInfo['client_gallery'] = $imgXref['xkey'];
 				}
-				// Wiki-only item ('music_gallery', see rdmcloud's own site-local contact.php scheme) -
+				// Wiki-only item ('music_gallery', defined by a site-local contact xref scheme) -
 				// findRowByItem() just returns null for a plain, non-wiki contact, same as any other
 				// item this content type never registered, so this is safe to read unconditionally.
 				if ( $galleryXref = $this->mXrefInfo->findRowByItem( 'music_gallery' ) ) {

@@ -51,6 +51,4 @@ are expected to link against a contact record.
   [`food`](https://github.com/lsces/food) use
 
 Since this package isn't through a stable install/upgrade cycle yet, see `DEVELOPER.md` in this repo
-for the current schema-deployment approach if you're installing it fresh (`CLAUDE.md` is a dated
-development log, not a reference — useful for *why* something's built the way it is, not *how*
-to set it up).
+for the current schema-deployment approach if you're installing it fresh.

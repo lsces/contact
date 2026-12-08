@@ -1,6 +1,5 @@
 CLAUDE.md
 
 # Real customer/contact export, server-local only - never meant for this
-# public repo. Found untracked-but-not-ignored on srv9/srv10 2026-08-26,
-# confirmed private.
+# public repo.
 data/Contacts.csv

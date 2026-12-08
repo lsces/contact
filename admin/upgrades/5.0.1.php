@@ -18,8 +18,7 @@ $gBitInstaller->registerPackageUpgrade(
 			.'live data anywhere - real addresses are almost always \'#C\'), and decided against '
 			.'fixing in place: postcode/coordinate lookup belongs to mapper (OSM-based) going '
 			.'forward, not contact. address/postcode xref data itself (xkey/xkey_ext) is untouched '
-			.'- only the derived add1-county/grid-ref enrichment goes. See CLAUDE.md\'s 2026-08-31 '
-			.'entry for the full investigation and every code/template site this touched.',
+			.'- only the derived add1-county/grid-ref enrichment goes.',
 	],
 	[
 		[ 'QUERY' => [
