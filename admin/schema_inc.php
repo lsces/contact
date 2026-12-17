@@ -152,6 +152,11 @@ $gBitInstaller->registerSchemaDefault( CONTACT_PKG_NAME, [
 	"INSERT INTO `" . BIT_DB_PREFIX . "liberty_xref_item` (`item`,`content_type_guid`,`x_group`,`cross_ref_title`,`multiple`,`role_id`,`cross_ref_href`,`template`) VALUES ('ACC_TO','contactbusiness','account','Account Turnover',           0,4,'../vat/?vat=', 'text')",
 	"INSERT INTO `" . BIT_DB_PREFIX . "liberty_xref_item` (`item`,`content_type_guid`,`x_group`,`cross_ref_title`,`multiple`,`role_id`,`cross_ref_href`,`template`) VALUES ('VAT_NO','contactbusiness','account','VAT Number',                 0,4,'../vat/?vat=', 'text')",
 
+	// STMT - the wording this business or person shows under on a bank or payment statement: xkey = the text, xkey_ext = a note.
+	// Any package that reads statements (accounts) matches a line to its contact by it, so it is defined here with the contact.
+	"INSERT INTO `" . BIT_DB_PREFIX . "liberty_xref_item` (`item`,`content_type_guid`,`x_group`,`cross_ref_title`,`multiple`,`sort_order`,`role_id`,`cross_ref_href`,`template`,`data`) VALUES ('STMT','contactbusiness','links','Statement text',1,10,3,'','key-json-text','[\"text\",\"note\"]')",
+	"INSERT INTO `" . BIT_DB_PREFIX . "liberty_xref_item` (`item`,`content_type_guid`,`x_group`,`cross_ref_title`,`multiple`,`sort_order`,`role_id`,`cross_ref_href`,`template`,`data`) VALUES ('STMT','contactperson','contact','Statement text',1,10,3,'','key-json-text','[\"text\",\"note\"]')",
+
 ] );
 
 // ### Default User Permissions

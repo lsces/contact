@@ -28,6 +28,10 @@ loaded separately via `getTypeMarkers()`/`getContentTypeMarkers()`):
   business capacity, not a business record itself)
 - `contactbusiness`'s `type` group: `B01`-`B04` (Service/Manufacturer/Distributor/Supplier)
 
+`STMT` (item, `multiple=1`): the wording a business or person shows under on a bank or payment statement (`xkey` = the text,
+`xkey_ext` = a note), defined on `contactbusiness` (group `links`) and `contactperson` (group `contact`). Contact owns the
+definition; accounts reads the rows to match statement lines to contacts.
+
 `Contact::loadXrefTypeList()` loads these markers into `$this->mInfo['contact_types']`
 (`getContentTypeMarkers()`) for display/edit-form use. Saving diffs the submitted set against
 what's actually stored (`getTypeMarkerXrefs()`) rather than delete-all-then-reinsert, so an
