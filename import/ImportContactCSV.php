@@ -158,6 +158,22 @@ function contactCsvImportRow( array $row, int $rowNum ): array {
 	$contentId ? $result['updated']++ : $result['loaded']++;
 	$contentId = $contact->mContentId;
 
+	// Contact::store() only writes type tags when the edit form posts fContactTypesSubmitted, so the type
+	// column is applied here: the contact must carry that tag, added when missing, other tags never removed.
+	if( !empty( $type ) && ( $type[0] === 'P' || $type[0] === 'B' ) ) {
+		$hasType = $gBitDb->getOne(
+			"SELECT `xref_id` FROM `" . BIT_DB_PREFIX . "liberty_xref`
+			 WHERE `content_id` = ? AND `item` = ? AND `end_date` IS NULL",
+			[ $contentId, $type ]
+		);
+		if( !$hasType ) {
+			$typeHash = [ 'content_id' => $contentId, 'item' => $type, 'fAddXref' => 1 ];
+			if( !$contact->storeXref( $typeHash ) ) {
+				$result['errors'][] = "Row $rowNum: could not add type $type to '$title'";
+			}
+		}
+	}
+
 	// --- Remaining xref items ---
 	contactCsvUpsertXref( $contact, 'SCREF', $scref );
 	contactCsvUpsertXref( $contact, '#P',    $phone );
