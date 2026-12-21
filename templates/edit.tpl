@@ -41,6 +41,7 @@
 				{jstab title="$editLabel Body"}
 					{legend legend="$editLabel Details"}
 						<input type="hidden" name="content_id" value="{$gContent->mInfo.content_id}" />
+						<input type="hidden" name="format_guid" value="bithtml" />
 						
 						<div class="form-group">
 							{formfeedback warning=$errors.names}
@@ -112,7 +113,7 @@
 							{* $gContent->mInfo.edit is never actually set anywhere (LibertyContent/Contact
 							   only ever populate mInfo['data']) - edit.php's own bootstrap computes 'edit'
 							   from that into $formInfo/pageInfo instead, which is the one this needs. *}
-							{textarea rows=30 noformat=1 edit=$pageInfo.edit}
+							{textarea rows=30 edit=$pageInfo.edit}
 						</div>
 
 						{if $page ne 'SandBox'}

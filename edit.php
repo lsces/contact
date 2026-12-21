@@ -49,7 +49,7 @@ if (isset( $_REQUEST["preview"] )) {
 	$gBitSmarty->assign( 'title', $_REQUEST["title"] );
 
 	$parsed = $gContent->parseData( $formInfo['edit'], !empty( $_REQUEST['format_guid'] ) ? $_REQUEST['format_guid'] :
-		( $gContent->mInfo['format_guid'] ?? 'tikiwiki' ), );
+		( $gContent->mInfo['format_guid'] ?? 'bithtml' ), );
 	$gBitSmarty->assign('parsed', $parsed);
 	$gContent->invokeServices( 'content_preview_function' );
 } else {
