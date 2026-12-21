@@ -570,6 +570,10 @@ class Contact extends LibertyContent {
 	public function getList( &$pParamHash ) {
 		global $gBitSystem, $gBitUser;
 
+		// Contacts are looked up by name, so a list with no sort chosen runs A to Z, not by last modified.
+		if( empty( $pParamHash['sort_mode'] ) ) {
+			$pParamHash['sort_mode'] = 'title_asc';
+		}
 		LibertyContent::prepGetList( $pParamHash );
 
 		$selectSql = '';

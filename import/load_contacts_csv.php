@@ -1,8 +1,11 @@
 <?php
 /**
- * Load contacts from storage/contact/Contacts.csv.
- * Matches on title; updates existing, creates new.
- * Append ?clear=y to delete and re-import all rows.
+ * Load contacts from an uploaded CSV. Rows are matched on title: an existing contact is updated, otherwise one is
+ * created. The uploaded file is kept in storage/contact/archive/ under its own (sanitised) name, as the health
+ * loaders do. Column layout, and '|' for several values in one cell: import/ImportContactCSV.php.
+ *
+ * Clear first (delete the contacts named in the file, then load them again): add clear=y to the URL; it is not
+ * offered on the form.
  *
  * @package contact
  */
@@ -22,20 +25,16 @@ if( !$gBitUser->hasPermission( 'p_contact_admin' ) ) {
 
 require_once __DIR__ . '/ImportContactCSV.php';
 
-$csvFile = CONTACT_IMPORT_PATH . 'Contacts.csv';
-$doClear = ( ( $_REQUEST['clear'] ?? '' ) === 'y' );
-$loaded  = 0;
-$updated = 0;
-$skipped = 0;
-$deleted = 0;
-$errors  = [];
+$loaded = $updated = $skipped = $deleted = 0;
+$errors = [];
+$csvFile = '';
 
-if( !file_exists( $csvFile ) ) {
-	$errors[] = 'CSV file not found: ' . $csvFile;
-} else {
-	$handle = fopen( $csvFile, 'r' );
+if( !empty( $_FILES['csv_file']['tmp_name'] ) && $_FILES['csv_file']['error'] === UPLOAD_ERR_OK ) {
+	$gBitUser->verifyTicket();
+	$csvFile = basename( (string)$_FILES['csv_file']['name'] );
+	$handle  = fopen( $_FILES['csv_file']['tmp_name'], 'r' );
 	if( $handle === false ) {
-		$errors[] = 'Cannot open CSV file.';
+		$errors[] = 'Cannot open the uploaded file.';
 	} else {
 		$rows   = [];
 		$rowNum = 0;
@@ -46,7 +45,7 @@ if( !file_exists( $csvFile ) ) {
 		}
 		fclose( $handle );
 
-		if( $doClear ) {
+		if( ( $_REQUEST['clear'] ?? '' ) === 'y' ) {
 			foreach( $rows as $data ) {
 				$title = trim( $data[0] ?? '' );
 				if( empty( $title ) ) continue;
@@ -65,16 +64,25 @@ if( !file_exists( $csvFile ) ) {
 		}
 
 		foreach( $rows as $idx => $data ) {
-			$result   = 
-			contactCsvImportRow( $data, $idx + 2 );
+			$result   = contactCsvImportRow( $data, $idx + 2 );
 			$loaded  += $result['loaded'];
 			$updated += $result['updated'];
 			$skipped += $result['skipped'];
 			$errors   = array_merge( $errors, $result['errors'] );
 		}
+
+		$safeName   = preg_replace( '/[^A-Za-z0-9 ()._-]/', '_', $csvFile );
+		$archiveDir = CONTACT_IMPORT_PATH . 'archive/';
+		if( !is_dir( $archiveDir ) ) {
+			mkdir( $archiveDir, 0777, true );
+		}
+		if( !move_uploaded_file( $_FILES['csv_file']['tmp_name'], $archiveDir . $safeName ) ) {
+			$errors[] = 'The file was loaded but could not be saved in the archive.';
+		}
 	}
 }
 
+$gBitSmarty->assign( 'uploadForm', true );
 $gBitSmarty->assign( 'loaded',  $loaded );
 $gBitSmarty->assign( 'updated', $updated );
 $gBitSmarty->assign( 'skipped', $skipped );
@@ -82,4 +90,4 @@ $gBitSmarty->assign( 'deleted', $deleted );
 $gBitSmarty->assign( 'errors',  $errors );
 $gBitSmarty->assign( 'csvFile', $csvFile );
 
-$gBitSystem->display( 'bitpackage:stock/import_results.tpl', KernelTools::tra( 'Import Contacts' ) );
+$gBitSystem->display( 'bitpackage:contact/import_contacts.tpl', KernelTools::tra( 'Import Contacts' ) );
