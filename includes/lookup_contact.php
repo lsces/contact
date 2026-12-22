@@ -11,7 +11,7 @@ use Bitweaver\Liberty\LibertyContent;
 
 require_once '../../kernel/includes/setup_inc.php';
 
-global $gBitUser;
+global $gBitUser, $gBitDb;
 
 if( !$gBitUser->hasPermission( 'p_contact_view' ) ) {
 	header( 'Content-Type: application/json' );
@@ -35,6 +35,16 @@ $types = in_array( $type, [ 'contactperson', 'contactbusiness' ], true )
 	? [ $type ]
 	: [ 'contactperson', 'contactbusiness' ];
 
+// Optional ?list= narrows to contacts holding a managed-list entry: 'stock' (any entry of the stock list) or
+// 'stock:pcb' (that entry and the ones below it). Only a list some xref item defines is accepted.
+$list = trim( (string)( $_GET['list'] ?? '' ) );
+if( $list !== '' ) {
+	$listName = explode( ':', $list, 2 )[0];
+	if( !$gBitDb->getOne( "SELECT COUNT(*) FROM `".BIT_DB_PREFIX."liberty_xref_item` WHERE `item` = ? AND `template` = 'list'", [ $listName ] ) ) {
+		$list = '';
+	}
+}
+
 // title is already the plain surname-led display form straight from the DB
 // for a person record (see ContactPerson.php's own docblock), same as a
 // business's own plain title — no reformatting needed. Still queried per
@@ -42,7 +52,7 @@ $types = in_array( $type, [ 'contactperson', 'contactbusiness' ], true )
 // (e.g. a person-only vs business-only label difference) is ever needed here.
 $rows = [];
 foreach( $types as $searchType ) {
-	foreach( LibertyContent::lookupTitles( [ $searchType ], $q, 'SCREF' ) as $row ) {
+	foreach( LibertyContent::lookupTitles( [ $searchType ], $q, 'SCREF', 30, $list ) as $row ) {
 		$row['scref'] = $row['xkey'];
 		unset( $row['xkey'] );
 		$rows[] = $row;

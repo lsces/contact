@@ -120,3 +120,18 @@ Will need addressing when more than one record is needed per xref group.
 redirects to `list_contacts.php`. `contact_date_bar.tpl` uses
 `{smartlink ... ifile="edit.php" expunge=1}`. `Contact::expunge()` deletes liberty_xref rows
 then calls `LibertyContent::expunge()`.
+
+## Lists (`lists` xref group)
+
+Packages that offer contacts (food shops, stock suppliers, accounts payees) mark a contact with a managed-list item
+(template `list`, see liberty's DEVELOPER.md, "Managed lists"). Contact seeds the `lists` group on `contactperson` and
+`contactbusiness`; each package seeds its own item and entries.
+
+- `Contact::getListFilterLists( $guid )` — the `list` items of a content type that have entries, with the entries in tree order.
+- `Contact::applyListSelection( &$listHash, $request, $lists )` — turns `list_filter` (list name) and `list_entry` (code, empty for any)
+  into an `xref_items` entry (`stock` or `stock:pcb`) merged with the page's others; the caller puts both request values into
+  `listInfo.ihash` so paging keeps them. `list_businesses.php` uses it, with `templates/list_filter_lists_inc.tpl`
+  (included from `display_list_header.tpl`): a List drop-down and an Entry drop-down refilled by a few lines of JavaScript.
+- `includes/lookup_contact.php` takes `?list=item` or `?list=item:code` and returns only contacts holding that entry (or one below
+  it); a name no `list` item defines is ignored. Pickers pass it, for example `?list=stock`.
+

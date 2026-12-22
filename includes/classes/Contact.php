@@ -465,6 +465,56 @@ class Contact extends LibertyContent {
 	}
 
 	/**
+	 * The managed lists a content type's contacts can be filtered by: every item of the type with the 'list' template,
+	 * with the entries of its liberty_xref_list (indented tree order). One drop-down of lists and one of the chosen
+	 * list's entries stay usable however many lists and entries there are.
+	 *
+	 * @param string $pGuid  content type guid (contactbusiness)
+	 * @return array<string,array{title:string, entries:list<array{code:string,title:string,depth:int}>}>  keyed by list (item) name
+	 */
+	public static function getListFilterLists( string $pGuid ): array {
+		global $gBitDb;
+		$ret = [];
+		foreach( $gBitDb->getAll(
+			"SELECT `item`, `cross_ref_title` FROM `".BIT_DB_PREFIX."liberty_xref_item` WHERE `content_type_guid` = ? AND `template` = 'list' ORDER BY `sort_order`, `cross_ref_title`",
+			[ $pGuid ]
+		) ?: [] as $row ) {
+			$entries = \Bitweaver\Liberty\liberty_xref_list_entries( $row['item'] );
+			if( $entries ) {
+				$ret[$row['item']] = [ 'title' => trim( $row['cross_ref_title'] ), 'entries' => $entries ];
+			}
+		}
+		return $ret;
+	}
+
+	/**
+	 * Apply the list choice from a list page's request ('list_filter' = list name, 'list_entry' = entry code, empty for
+	 * anything in the list) to a getList() param hash as an 'xref_items' entry ('stock' or 'stock:pcb'; an entry matches its
+	 * sub-entries too). Joins whatever xref_items the page already holds; the choice goes back into listInfo.ihash by the caller
+	 * so paging keeps it.
+	 *
+	 * @param array $pListHash  getList() params, modified in place
+	 * @param array $pRequest   usually $_REQUEST
+	 * @param array $pLists     getListFilterLists() result, the only lists accepted
+	 * @return array{list:string, entry:string}  what was applied, empty strings for none
+	 */
+	public static function applyListSelection( array &$pListHash, array $pRequest, array $pLists ): array {
+		$list  = trim( (string)( $pRequest['list_filter'] ?? '' ) );
+		$entry = trim( (string)( $pRequest['list_entry'] ?? '' ) );
+		if( $list === '' || !isset( $pLists[$list] ) ) {
+			return [ 'list' => '', 'entry' => '' ];
+		}
+		if( $entry !== '' && !in_array( $entry, array_column( $pLists[$list]['entries'], 'code' ), true ) ) {
+			$entry = '';
+		}
+		$items = $pListHash['xref_items'] ?? [];
+		$items = is_array( $items ) ? $items : array_filter( array_map( 'trim', explode( ',', (string)$items ) ) );
+		$items[] = $entry !== '' ? $list.':'.$entry : $list;
+		$pListHash['xref_items'] = array_values( $items );
+		return [ 'list' => $list, 'entry' => $entry ];
+	}
+
+	/**
 	 * Apply the class/type filter from a list page's request to a getList() param hash. Classes
 	 * ('content_class') narrow content_type_guid; type tags ('xref_items') narrow within them via
 	 * liberty's generic xref_items list filter - a ticked class with none of its own types ticked

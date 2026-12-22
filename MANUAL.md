@@ -27,6 +27,10 @@ The **Contact** menu has three lists:
 - **List Businesses** — businesses only.
 - **All Contacts** — both, with a search box and the tag filter below.
 
+**List Businesses** can be narrowed by list. A **List** drop-down offers each list a package has set up (for example *Food*,
+*Stock*, *Accounts*), and an **Entry** drop-down then offers that list's entries, indented where one sits under another, or
+*anything in the list*. Choosing an entry also finds the contacts marked with the entries under it.
+
 **All Contacts** can be narrowed with the tick-boxes at the top, one row of tags per kind of contact (for example
 *Supplier* or *Manufacturer* for businesses). A contact is listed if it has any of the tags ticked, and with nothing ticked
 everything is listed. The **All** box at the start of a row ticks or clears the whole row. Lists are split into pages.
@@ -95,6 +99,13 @@ A business can also carry a few reference items that other packages read, when a
 
 - a **stock source reference** — a short code that the stock package's movement import uses to find the supplier;
 - an **account number** and a **VAT number**.
+
+## Lists a business belongs to
+
+A business (and, for accounts, a person) can be marked as belonging to a list, such as *Food*, *Stock* or *Accounts*. Other packages
+use the marks to offer only the right contacts: the shops in the food package, the suppliers when ordering stock, the payees when
+linking a bank statement line. Add the mark from the contact's **Contact Lists** tab (**Add** > the list > choose the entry). An
+administrator maintains the entries under **Liberty admin > Xref Lists**. A contact with no mark is not offered by those pickers.
 
 ## Exporting contacts
 

@@ -100,6 +100,10 @@ $gBitInstaller->registerSchemaDefault( CONTACT_PKG_NAME, [
 	"INSERT INTO `" . BIT_DB_PREFIX . "liberty_xref_group` (`x_group`,`content_type_guid`,`title`,`sort_order`,`role_id`,`type_href`) VALUES ('contact','contactbusiness', 'General Contact Details',1,3,'')",
 	"INSERT INTO `" . BIT_DB_PREFIX . "liberty_xref_group` (`x_group`,`content_type_guid`,`title`,`sort_order`,`role_id`,`type_href`) VALUES ('links',  'contactbusiness', 'Linked Contact Items',   2,3,'')",
 	"INSERT INTO `" . BIT_DB_PREFIX . "liberty_xref_group` (`x_group`,`content_type_guid`,`title`,`sort_order`,`role_id`,`type_href`) VALUES ('account','contactbusiness', 'Account Details',        3,3,'')",
+	// 'lists': the managed lists (liberty_xref_list) a contact can belong to, one 'list' item per package that offers contacts
+	// (food shops, stock suppliers, accounts payees); each package adds its own item and entries in its own schema.
+	"INSERT INTO `" . BIT_DB_PREFIX . "liberty_xref_group` (`x_group`,`content_type_guid`,`title`,`sort_order`,`role_id`,`type_href`) VALUES ('lists',  'contactperson',   'Contact Lists',         4,3,'')",
+	"INSERT INTO `" . BIT_DB_PREFIX . "liberty_xref_group` (`x_group`,`content_type_guid`,`title`,`sort_order`,`role_id`,`type_href`) VALUES ('lists',  'contactbusiness', 'Contact Lists',         4,3,'')",
 
 	// --- Xref item ---
 	// group: type — person types, sort_order orders the picker (P01 first, P02
@@ -180,5 +184,5 @@ $gBitInstaller->registerPreferences( CONTACT_PKG_NAME, [
 
 // ### Requirements
 $gBitInstaller->registerRequirements( CONTACT_PKG_NAME, [
-	'liberty' => [ 'min' => '5.0.1' ],
+	'liberty' => [ 'min' => '5.1.6' ],
 ] );
